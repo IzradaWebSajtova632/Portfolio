@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SiteMakers | Professional Web Developer Portfolio</title>
+    <meta name="description" content="Professional web developer specializing in HTML, CSS, and JavaScript. Creating modern, responsive websites for small businesses.">
+    <meta name="keywords" content="web developer, HTML, CSS, JavaScript, portfolio, responsive design">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
+    <style>
+        /* ===== CSS RESET & VARIJABLE ===== */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #7c3aed;
+            --dark: #1e293b;
+            --dark-light: #334155;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --success: #10b981;
+            --error: #ef4444;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+            --transition: all 0.3s ease;
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background: var(--primary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.75rem;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            text-decoration: none;
+            text-align: center;
+            border: 2px solid var(--primary);
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            border-color: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background: #6d28d9;
+        }
+
+        .btn-small {
+            padding: 10px 20px;
+            font-size: 0.9rem;
+        }
+
+        .btn-download {
+            background: var(--success);
+            border-color: var(--success);
+        }
+
+        .btn-download:hover {
+            background: #0da271;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== DOWNLOAD NOTICE ===== */
+        .download-notice {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1001;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .download-notice .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .download-notice p {
+            color: white;
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+
+        .download-notice a {
+            color: #ffd700;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        .download-notice a:hover {
+            color: white;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: fixed;
+            top: 53px; /* Pomereno zbog download notifice */
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            padding: 20px 0;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            left: 0;
+            bottom: -5px;
+            transition: var(--transition);
+        }
+
+        nav a:hover:after {
+            width: 100%;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .lang-switcher {
+            display: flex;
+            background: var(--gray-light);
+            border-radius: 50px;
+            padding: 5px;
+        }
+
+        .lang-btn {
+            padding: 8px 20px;
+            border: none;
+            background: transparent;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .lang-btn.active {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            padding-top: 200px; /* Povećano zbog dodatnih elemenata */
+            padding-bottom: 120px;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero:before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(124, 58, 237, 0.1) 100%);
+            top: -300px;
+            right: -200px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+        }
+
+        .hero h1 {
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* ===== ABOUT ===== */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            text-align: left;
+        }
+
+        .about-text h2:after {
+            left: 0;
+            transform: none;
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 8rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ===== SKILLS ===== */
+        .skills {
+            background-color: #f8fafc;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        /* ===== PROJECTS ===== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .project-image {
+            height: 220px;
+            background: linear-gradient(135deg, #c7d2fe, #fbcfe8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-size: 5rem;
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 1rem 0 1.5rem;
+        }
+
+        .tech-tag {
+            background: var(--gray-light);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .demo-notice {
+            background: #f0f9ff;
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            border-radius: var(--radius);
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        .demo-notice strong {
+            color: var(--primary);
+        }
+
+        /* ===== CONTACT ===== */
+        .contact {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: white;
+        }
+
+        .contact h2, .contact .section-subtitle {
+            color: white;
+        }
+
+        .contact h2:after {
+            background: var(--secondary);
+        }
+
+        .contact-form-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: var(--radius);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-notification {
+            padding: 1rem;
+            border-radius: var(--radius);
+            margin-top: 1.5rem;
+            display: none;
+        }
+
+        .form-notification.success {
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid var(--success);
+            color: #a7f3d0;
+            display: block;
+        }
+
+        .form-notification.error {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid var(--error);
+            color: #fecaca;
+            display: block;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .about-text h2 {
+                text-align: center;
+            }
+            
+            .about-text h2:after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .download-notice {
+                padding: 12px 0;
+                font-size: 0.85rem;
+            }
+            
+            header {
+                top: 45px;
+            }
+            
+            nav {
+                position: fixed;
+                top: 105px;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 2rem;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+            }
+            
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                padding-top: 150px;
+                text-align: center;
+            }
+            
+            .hero-btns {
+                justify-content: center;
+            }
+            
+            .contact-form-container {
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            section {
+                padding: 70px 0;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .project-links {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAPOMENA ZA PREUZIMANJE -->
+    <div class="download-notice">
+        <div class="container">
+            <p data-key="download-notice-text"><strong>VAŽNO:</strong> Moji HTML radovi su dostupni za preuzimanje na <a href="https://limewire.com/d/bRnbE#aO5Fd6qwTn" target="_blank">ovom linku</a>. Da biste videli Live Demo, prvo preuzmite fajlove.</p>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header id="header">
+        <div class="container header-container">
+            <a href="#" class="logo"><span data-key="logo">SiteMakers</span></a>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home" data-key="nav-home">Početna</a></li>
+                    <li><a href="#about" data-key="nav-about">O meni</a></li>
+                    <li><a href="#skills" data-key="nav-skills">Veštine</a></li>
+                    <li><a href="#projects" data-key="nav-projects">Projekti</a></li>
+                    <li><a href="#contact" data-key="nav-contact">Kontakt</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-right">
+                <div class="lang-switcher">
+                    <button class="lang-btn active" id="lang-sr">SR</button>
+                    <button class="lang-btn" id="lang-en">EN</button>
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content fade-in">
+                <h1 data-key="hero-title">Pravim <span style="color: var(--primary);">moderne sajtove</span> za male firme</h1>
+                <p data-key="hero-subtitle">Mi smo web developeri specijalizovani za kreiranje brzih, responzivnih i efektivnih HTML/CSS sajtova. Naš fokus je na jednostavnosti, funkcionalnosti i profesionalnom izgledu.</p>
+                <div class="hero-btns">
+                    <a href="#projects" class="btn" data-key="hero-btn-projects">Pogledaj projekte</a>
+                    <a href="#contact" class="btn btn-outline" data-key="hero-btn-contact">Kontaktiraj nas</a>
+                    <a href="https://limewire.com/d/bRnbE#aO5Fd6qwTn" target="_blank" class="btn btn-download" data-key="hero-download-btn">
+                        <i class="fas fa-download"></i> Preuzmi moje radove
+                    </a>
+                </div>
+                <div class="demo-notice fade-in" style="margin-top: 30px;">
+                    <p data-key="demo-notice-text"><strong>Napomena:</strong> Live Demo će raditi samo ako ste preuzeli fajlove sa gornjeg linka i ako su fajlovi u istom folderu kao ovaj portfolio sajt.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text fade-in">
+                    <h2 data-key="about-title">O nama</h2>
+                    <p data-key="about-text-1">Specializovani smo za izradu modernih, responzivnih veb sajtova koristeći čisti HTML, CSS i JavaScript. Naš pristup je fokusiran na jednostavnost, brzinu i kvalitet.</p>
+                    <p data-key="about-text-2">Verujemo da svaka firma, bez obzira na veličinu, zaslužuje profesionalan online prisustvo. Zato se fokusiramo na kreiranje pristupačnih rešenja za male biznise i preduzetnike.</p>
+                    <p data-key="about-text-3">Sa višegodišnjim iskustvom u izradi sajtova, garantujemo da će vaš sajt biti moderan, brz i lako upravljiv.</p>
+                    <a href="#contact" class="btn btn-secondary" data-key="about-btn">Započni projekat</a>
+                </div>
+                <div class="about-image fade-in">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <h2 data-key="skills-title">Tehnologije i veštine</h2>
+            <p class="section-subtitle" data-key="skills-subtitle">Koristimo moderne tehnologije i alate za kreiranje visokokvalitetnih veb rešenja</p>
+            
+            <div class="skills-grid">
+                <div class="skill-card fade-in">
+                    <div class="skill-icon">
+                        <i class="fab fa-html5"></i>
+                    </div>
+                    <h3 data-key="skill1-title">HTML5</h3>
+                    <p data-key="skill1-desc">Semantički ispravan, čist i optimizovan HTML kod koji poboljšava SEO i pristupačnost.</p>
+                </div>
+                
+                <div class="skill-card fade-in">
+                    <div class="skill-icon">
+                        <i class="fab fa-css3-alt"></i>
+                    </div>
+                    <h3 data-key="skill2-title">CSS3</h3>
+                    <p data-key="skill2-desc">Moderni CSS sa Flexbox, Grid, animacijama i responzivnim dizajnom za sve uređaje.</p>
+                </div>
+                
+                <div class="skill-card fade-in">
+                    <div class="skill-icon">
+                        <i class="fab fa-js"></i>
+                    </div>
+                    <h3 data-key="skill3-title">JavaScript</h3>
+                    <p data-key="skill3-desc">Interaktivni elementi, validacija formi i dinamički sadržaj za poboljšano korisničko iskustvo.</p>
+                </div>
+                
+                <div class="skill-card fade-in">
+                    <div class="skill-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 data-key="skill4-title">Responsive Design</h3>
+                    <p data-key="skill4-desc">Sajtovi koji savršeno rade na svim uređajima - od telefona do desktop računara.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <div class="container">
+            <h2 data-key="projects-title">Naši projekti</h2>
+            <p class="section-subtitle" data-key="projects-subtitle">Pogledajte neke od nedavnih sajtova koje smo kreirali za klijente</p>
+            
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card fade-in">
+                    <div class="project-image">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3 data-key="project1-title">Balkan Gaming Empire</h3>
+                        <p data-key="project1-desc">Prezentacioni sajt za prodaju igrica sa sistemom korpe, kontakt formom i responzivnim dizajnom.</p>
+                        
+                        <div class="project-tech">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">Responsive</span>
+                        </div>
+                        
+                        <div class="project-links">
+                            <!-- Live Demo link pokazuje na lokalni HTML fajl -->
+                            <a href="Portfolio 1.html" target="_blank" class="btn btn-small" data-key="project-btn-live">Live Demo</a>
+                            <!-- Pogledaj kod link vodi na download stranicu -->
+                            <a href="https://limewire.com/d/bRnbE#aO5Fd6qwTn" target="_blank" class="btn btn-small btn-outline" data-key="project-btn-code">Preuzmi kod</a>
+                        </div>
+                        
+                        <div class="demo-notice">
+                            <p data-key="demo-notice-text"><strong>Napomena:</strong> Live Demo će raditi samo ako ste preuzeli fajlove sa gornjeg linka i ako su fajlovi u istom folderu kao ovaj portfolio sajt.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-card fade-in">
+                    <div class="project-image">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3 data-key="project2-title">Salon lepote</h3>
+                        <p data-key="project2-desc">Sajt za salon lepote sa cenovnikom usluga, galerijom radova i online zakazivanjem.</p>
+                        
+                        <div class="project-tech">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">Responsive</span>
+                        </div>
+                        
+                        <div class="project-links">
+                            <!-- Live Demo link pokazuje na lokalni HTML fajl -->
+                            <a href="portfolio 2 (2).html" target="_blank" class="btn btn-small" data-key="project-btn-live">Live Demo</a>
+                            <!-- Pogledaj kod link vodi na download stranicu -->
+                            <a href="https://limewire.com/d/bRnbE#aO5Fd6qwTn" target="_blank" class="btn btn-small btn-outline" data-key="project-btn-code">Preuzmi kod</a>
+                        </div>
+                        
+                        <div class="demo-notice">
+                            <p data-key="demo-notice-text"><strong>Napomena:</strong> Live Demo će raditi samo ako ste preuzeli fajlove sa gornjeg linka i ako su fajlovi u istom folderu kao ovaj portfolio sajt.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 4rem;" class="fade-in">
+                <p data-key="projects-note">Oba projekta su napravljena koristeći čisti HTML, CSS i JavaScript, sa fokusom na responzivnost i brzinu učitavanja.</p>
+                
+                <div class="demo-notice" style="max-width: 800px; margin: 2rem auto 0;">
+                    <h4 style="color: var(--primary); margin-bottom: 10px;" data-key="instructions-title">Upute za Live Demo:</h4>
+                    <ol style="text-align: left; padding-left: 20px;">
+                        <li data-key="instruction1">Preuzmite moje radove sa <a href="https://limewire.com/d/bRnbE#aO5Fd6qwTn" target="_blank">ovog linka</a></li>
+                        <li data-key="instruction2">Raspakujte ZIP fajl i stavite HTML fajlove u isti folder kao ovaj portfolio sajt</li>
+                        <li data-key="instruction3">Kliknite na "Live Demo" dugme da biste otvorili demo u novom tabu</li>
+                        <li data-key="instruction4">Ako demo ne radi, proverite da li su fajlovi u istom folderu i da li su imena fajlova ista</li>
+                    </ol>
+                    <p style="margin-top: 10px;" data-key="instructions-alternative"><strong>Alternativno:</strong> Možete postaviti fajlove na GitHub Pages, Netlify ili drugi hosting servis i onda ažurirati Live Demo linkove u kodu.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 data-key="contact-title">Započnimo projekat</h2>
+            <p class="section-subtitle" data-key="contact-subtitle">Imate ideju za sajt? Javite mi se i zajedno ćemo je realizovati</p>
+            
+            <div class="contact-form-container fade-in">
+                <form id="contactForm" action="https://formspree.io/f/mojnvpyd" method="POST">
+                    <div class="form-group">
+                        <label for="name" data-key="form-name">Ime i prezime *</label>
+                        <input type="text" id="name" name="name" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" data-key="form-email">Email adresa *</label>
+                        <input type="email" id="email" name="email" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message" data-key="form-message">Opis projekta *</label>
+                        <textarea id="message" name="message" class="form-control" required data-key="form-message-placeholder">Pozdrav, interesuje me izrada sajta. Molim vas za više informacija i ponudu.</textarea>
+                    </div>
+                    
+                    <input type="hidden" name="_language" value="sr">
+                    <input type="hidden" name="_subject" value="Novi kontakt sa portfolija">
+                    
+                    <button type="submit" class="btn btn-secondary" style="width: 100%;" data-key="form-submit">Pošalji poruku</button>
+                    
+                    <div class="form-notification" id="formNotification"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3 data-key="footer-about-title">SiteMakers</h3>
+                    <p data-key="footer-about-text">Profesionalni web developer specijalizovan za izradu modernih, responzivnih HTML/CSS sajtova za male firme i preduzetnike.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 data-key="footer-links-title">Brzi linkovi</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home" data-key="footer-link-home">Početna</a></li>
+                        <li><a href="#about" data-key="footer-link-about">O meni</a></li>
+                        <li><a href="#skills" data-key="footer-link-skills">Veštine</a></li>
+                        <li><a href="#projects" data-key="footer-link-projects">Projekti</a></li>
+                        <li><a href="#contact" data-key="footer-link-contact">Kontakt</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 data-key="footer-contact-title">Kontakt</h3>
+                    <p><i class="fas fa-envelope" style="margin-right: 10px;"></i> legacy.maper@gmail.com</p>
+                    <p><i class="fas fa-phone" style="margin-right: 10px;"></i> +381 99 999 9999</p>
+                    <p><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> <span data-key="footer-location">Beograd, Srbija</span></p>
+                    <p><i class="fas fa-download" style="margin-right: 10px;"></i> <a href="https://limewire.com/d/bRnbE#aO5Fd6qwTn" target="_blank" style="color: #cbd5e1;">Preuzmi moje radove</a></p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; <span id="currentYear"></span> <span data-key="footer-name">SiteMakers</span>. <span data-key="footer-rights">Sva prava zadržana.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // TEKSTOVI ZA PREVOD
+        const translations = {
+            sr: {
+                // Navigacija
+                "logo": "SiteMakers",
+                "nav-home": "Početna",
+                "nav-about": "O meni",
+                "nav-skills": "Veštine",
+                "nav-projects": "Projekti",
+                "nav-contact": "Kontakt",
+                
+                // Hero
+                "hero-title": "Pravim <span style='color: var(--primary);'>moderne sajtove</span> za male firme",
+                "hero-subtitle": "Mi smo web developeri specijalizovani za kreiranje brzih, responzivnih i efektivnih HTML/CSS sajtova. Naš fokus je na jednostavnosti, funkcionalnosti i profesionalnom izgledu.",
+                "hero-btn-projects": "Pogledaj projekte",
+                "hero-btn-contact": "Kontaktiraj nas",
+                "hero-download-btn": "Preuzmi moje radove",
+                
+                // Download notice
+                "download-notice-text": "VAŽNO: Moji HTML radovi su dostupni za preuzimanje na <a href='https://limewire.com/d/bRnbE#aO5Fd6qwTn' target='_blank'>ovom linku</a>. Da biste videli Live Demo, prvo preuzmite fajlove.",
+                "demo-notice-text": "Napomena: Live Demo će raditi samo ako ste preuzeli fajlove sa gornjeg linka i ako su fajlovi u istom folderu kao ovaj portfolio sajt.",
+                
+                // About
+                "about-title": "O nama",
+                "about-text-1": "Specializovani smo za izradu modernih, responzivnih veb sajtova koristeći čisti HTML, CSS i JavaScript. Naš pristup je fokusiran na jednostavnost, brzinu i kvalitet.",
+                "about-text-2": "Verujemo da svaka firma, bez obzira na veličinu, zaslužuje profesionalan online prisustvo. Zato se fokusiramo na kreiranje pristupačnih rešenja za male biznise i preduzetnike.",
+                "about-text-3": "Sa višegodišnjim iskustvom u izradi sajtova, garantujemo da će vaš sajt biti moderan, brz i lako upravljiv.",
+                "about-btn": "Započni projekat",
+                
+                // Skills
+                "skills-title": "Tehnologije i veštine",
+                "skills-subtitle": "Koristimo moderne tehnologije i alate za kreiranje visokokvalitetnih veb rešenja",
+                "skill1-title": "HTML5",
+                "skill1-desc": "Semantički ispravan, čist i optimizovan HTML kod koji poboljšava SEO i pristupačnost.",
+                "skill2-title": "CSS3",
+                "skill2-desc": "Moderni CSS sa Flexbox, Grid, animacijama i responzivnim dizajnom za sve uređaje.",
+                "skill3-title": "JavaScript",
+                "skill3-desc": "Interaktivni elementi, validacija formi i dinamički sadržaj za poboljšano korisničko iskustvo.",
+                "skill4-title": "Responsive Design",
+                "skill4-desc": "Sajtovi koji savršeno rade na svim uređajima - od telefona do desktop računara.",
+                
+                // Projects
+                "projects-title": "Naši projekti",
+                "projects-subtitle": "Pogledajte neke od nedavnih sajtova koje smo kreirali za klijente",
+                "project1-title": "Balkan Gaming Empire",
+                "project1-desc": "Prezentacioni sajt za prodaju igrica sa sistemom korpe, kontakt formom i responzivnim dizajnom.",
+                "project2-title": "Salon lepote",
+                "project2-desc": "Sajt za salon lepote sa cenovnikom usluga, galerijom radova i online zakazivanjem.",
+                "project-btn-live": "Live Demo",
+                "project-btn-code": "Preuzmi kod",
+                "projects-note": "Oba projekta su napravljena koristeći čisti HTML, CSS i JavaScript, sa fokusom na responzivnost i brzinu učitavanja.",
+                "instructions-title": "Upute za Live Demo:",
+                "instruction1": "Preuzmite moje radove sa <a href='https://limewire.com/d/bRnbE#aO5Fd6qwTn' target='_blank'>ovog linka</a>",
+                "instruction2": "Raspakujte ZIP fajl i stavite HTML fajlove u isti folder kao ovaj portfolio sajt",
+                "instruction3": "Kliknite na \"Live Demo\" dugme da biste otvorili demo u novom tabu",
+                "instruction4": "Ako demo ne radi, proverite da li su fajlovi u istom folderu i da li su imena fajlova ista",
+                "instructions-alternative": "Alternativno: Možete postaviti fajlove na GitHub Pages, Netlify ili drugi hosting servis i onda ažurirati Live Demo linkove u kodu.",
+                
+                // Contact
+                "contact-title": "Započnimo projekat",
+                "contact-subtitle": "Imate ideju za sajt? Javite mi se i zajedno ćemo je realizovati",
+                "form-name": "Ime i prezime *",
+                "form-email": "Email adresa *",
+                "form-message": "Opis projekta *",
+                "form-message-placeholder": "Pozdrav, interesuje me izrada sajta. Molim vas za više informacija i ponudu.",
+                "form-submit": "Pošalji poruku",
+                "form-success": "Hvala vam! Vaša poruka je uspešno poslata. Kontaktiraću vas u najkraćem roku.",
+                "form-error": "Došlo je do greške prilikom slanja poruke. Molim vas pokušajte ponovo ili mi se javite direktno na email.",
+                
+                // Footer
+                "footer-about-title": "SiteMakers",
+                "footer-about-text": "Profesionalni web developer specijalizovan za izradu modernih, responzivnih HTML/CSS sajtova za male firme i preduzetnike.",
+                "footer-links-title": "Brzi linkovi",
+                "footer-link-home": "Početna",
+                "footer-link-about": "O meni",
+                "footer-link-skills": "Veštine",
+                "footer-link-projects": "Projekti",
+                "footer-link-contact": "Kontakt",
+                "footer-contact-title": "Kontakt",
+                "footer-location": "Beograd, Srbija",
+                "footer-name": "SiteMakers",
+                "footer-rights": "Sva prava zadržana."
+            },
+            en: {
+                // Navigacija
+                "logo": "SiteMakers",
+                "nav-home": "Home",
+                "nav-about": "About",
+                "nav-skills": "Skills",
+                "nav-projects": "Projects",
+                "nav-contact": "Contact",
+                
+                // Hero
+                "hero-title": "I build <span style='color: var(--primary);'>modern websites</span> for small businesses",
+                "hero-subtitle": "I'm a web developer specialized in creating fast, responsive and effective HTML/CSS websites. My focus is on simplicity, functionality and professional appearance.",
+                "hero-btn-projects": "View Projects",
+                "hero-btn-contact": "Contact Me",
+                "hero-download-btn": "Download My Projects",
+                
+                // Download notice
+                "download-notice-text": "IMPORTANT: My HTML projects are available for download at <a href='https://limewire.com/d/bRnbE#aO5Fd6qwTn' target='_blank'>this link</a>. To see the Live Demo, first download the files.",
+                "demo-notice-text": "Note: Live Demo will only work if you have downloaded the files from the above link and if the files are in the same folder as this portfolio site.",
+                
+                // About
+                "about-title": "About Me",
+                "about-text-1": "I specialize in creating modern, responsive websites using pure HTML, CSS and JavaScript. My approach is focused on simplicity, speed and quality.",
+                "about-text-2": "I believe every business, regardless of size, deserves a professional online presence. That's why I focus on creating affordable solutions for small businesses and entrepreneurs.",
+                "about-text-3": "With years of experience in website development, I guarantee that your site will be modern, fast and easy to manage.",
+                "about-btn": "Start a Project",
+                
+                // Skills
+                "skills-title": "Technologies & Skills",
+                "skills-subtitle": "I use modern technologies and tools to create high-quality web solutions",
+                "skill1-title": "HTML5",
+                "skill1-desc": "Semantically correct, clean and optimized HTML code that improves SEO and accessibility.",
+                "skill2-title": "CSS3",
+                "skill2-desc": "Modern CSS with Flexbox, Grid, animations and responsive design for all devices.",
+                "skill3-title": "JavaScript",
+                "skill3-desc": "Interactive elements, form validation and dynamic content for enhanced user experience.",
+                "skill4-title": "Responsive Design",
+                "skill4-desc": "Websites that work perfectly on all devices - from phones to desktop computers.",
+                
+                // Projects
+                "projects-title": "My Projects",
+                "projects-subtitle": "Check out some of the recent websites I've created for clients",
+                "project1-title": "Balkan Gaming Empire",
+                "project1-desc": "Presentation website for selling games with cart system, contact form and responsive design.",
+                "project2-title": "Beauty Salon Luna",
+                "project2-desc": "Website for a beauty salon with service prices, work gallery and online booking.",
+                "project-btn-live": "Live Demo",
+                "project-btn-code": "Download Code",
+                "projects-note": "Both projects were created using pure HTML, CSS and JavaScript, with focus on responsiveness and loading speed.",
+                "instructions-title": "Live Demo Instructions:",
+                "instruction1": "Download my projects from <a href='https://limewire.com/d/bRnbE#aO5Fd6qwTn' target='_blank'>this link</a>",
+                "instruction2": "Unzip the ZIP file and place the HTML files in the same folder as this portfolio site",
+                "instruction3": "Click the \"Live Demo\" button to open the demo in a new tab",
+                "instruction4": "If the demo doesn't work, check if the files are in the same folder and if the file names match",
+                "instructions-alternative": "Alternatively: You can upload the files to GitHub Pages, Netlify or another hosting service and then update the Live Demo links in the code.",
+                
+                // Contact
+                "contact-title": "Let's Start a Project",
+                "contact-subtitle": "Have a website idea? Contact me and we'll realize it together",
+                "form-name": "Full Name *",
+                "form-email": "Email Address *",
+                "form-message": "Project Description *",
+                "form-message-placeholder": "Hello, I'm interested in website development. Please send me more information and a quote.",
+                "form-submit": "Send Message",
+                "form-success": "Thank you! Your message has been sent successfully. I will contact you shortly.",
+                "form-error": "An error occurred while sending the message. Please try again or contact me directly by email.",
+                
+                // Footer
+                "footer-about-title": "SiteMakers",
+                "footer-about-text": "Professional web developer specialized in creating modern, responsive HTML/CSS websites for small businesses and entrepreneurs.",
+                "footer-links-title": "Quick Links",
+                "footer-link-home": "Home",
+                "footer-link-about": "About",
+                "footer-link-skills": "Skills",
+                "footer-link-projects": "Projects",
+                "footer-link-contact": "Contact",
+                "footer-contact-title": "Contact",
+                "footer-location": "Belgrade, Serbia",
+                "footer-name": "SiteMakers",
+                "footer-rights": "All rights reserved."
+            }
+        };
+
+        // INICIJALIZACIJA SAJTA
+        document.addEventListener('DOMContentLoaded', function() {
+            // Postavi trenutnu godinu u footer
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            
+            // Inicijalizacija jezika
+            let currentLang = localStorage.getItem('portfolioLang') || 'sr';
+            
+            // Elementi za interakciju
+            const langSrBtn = document.getElementById('lang-sr');
+            const langEnBtn = document.getElementById('lang-en');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mainNav = document.getElementById('mainNav');
+            const contactForm = document.getElementById('contactForm');
+            const formNotification = document.getElementById('formNotification');
+            const header = document.getElementById('header');
+            
+            // Promena jezika
+            function changeLanguage(lang) {
+                currentLang = lang;
+                localStorage.setItem('portfolioLang', lang);
+                
+                // Ažuriraj dugmad za jezik
+                langSrBtn.classList.toggle('active', lang === 'sr');
+                langEnBtn.classList.toggle('active', lang === 'en');
+                
+                // Ažuriraj sve tekstove
+                document.querySelectorAll('[data-key]').forEach(element => {
+                    const key = element.getAttribute('data-key');
+                    if (translations[lang][key]) {
+                        if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                            if (element.hasAttribute('placeholder')) {
+                                element.setAttribute('placeholder', translations[lang][key]);
+                            } else {
+                                element.value = translations[lang][key];
+                            }
+                        } else {
+                            // Specijalni tretman za HTML sadržaj
+                            let translatedText = translations[lang][key];
+                            if (key === 'download-notice-text' || key === 'instruction1' || key === 'hero-title') {
+                                // Koristi innerHTML za elemente koji sadrže HTML
+                                element.innerHTML = translatedText;
+                            } else {
+                                element.textContent = translatedText;
+                            }
+                        }
+                    }
+                });
+                
+                // Ažuriraj hidden polje za jezik u formi
+                const languageField = contactForm.querySelector('input[name="_language"]');
+                if (languageField) {
+                    languageField.value = lang;
+                }
+                
+                // Ažuriraj title
+                document.title = lang === 'sr' 
+                    ? 'SiteMakers | Profesionalni web developer portfolio' 
+                    : 'SiteMakers | Professional Web Developer Portfolio';
+            }
+            
+            // Scroll efekti
+            function handleScroll() {
+                // Header efekat
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+                
+                // Fade-in animacije
+                const fadeElements = document.querySelectorAll('.fade-in');
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+                    
+                    if (elementTop < windowHeight - 100) {
+                        element.classList.add('visible');
+                    }
+                });
+            }
+            
+            // Mobilni meni
+            function toggleMobileMenu() {
+                mainNav.classList.toggle('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            }
+            
+            // Form submission
+            async function handleFormSubmit(e) {
+                e.preventDefault();
+                
+                // Prikupljanje podataka
+                const formData = new FormData(contactForm);
+                
+                try {
+                    const response = await fetch(contactForm.action, {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+                    
+                    if (response.ok) {
+                        formNotification.className = 'form-notification success';
+                        formNotification.innerHTML = `<i class="fas fa-check-circle"></i> ${translations[currentLang]['form-success']}`;
+                        contactForm.reset();
+                    } else {
+                        throw new Error('Form submission failed');
+                    }
+                } catch (error) {
+                    formNotification.className = 'form-notification error';
+                    formNotification.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${translations[currentLang]['form-error']}`;
+                }
+                
+                // Sakrij notifikaciju nakon 5 sekundi
+                setTimeout(() => {
+                    formNotification.style.opacity = '0';
+                    setTimeout(() => {
+                        formNotification.className = 'form-notification';
+                        formNotification.style.opacity = '1';
+                    }, 300);
+                }, 5000);
+            }
+            
+            // Event listeners
+            langSrBtn.addEventListener('click', () => changeLanguage('sr'));
+            langEnBtn.addEventListener('click', () => changeLanguage('en'));
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            contactForm.addEventListener('submit', handleFormSubmit);
+            
+            // Zatvori mobilni meni kada se klikne na link
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (mainNav.classList.contains('active')) {
+                        toggleMobileMenu();
+                    }
+                });
+            });
+            
+            // Glatko skrolovanje
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#') return;
+                    
+                    e.preventDefault();
+                    const targetElement = document.querySelector(href);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Inicijalizacija
+            changeLanguage(currentLang);
+            window.addEventListener('scroll', handleScroll);
+            handleScroll(); // Pokreni odmah za elemente koji su vidljivi
+        });
+    </script>
+</body>
+</html>
